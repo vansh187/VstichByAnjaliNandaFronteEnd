@@ -1,6 +1,7 @@
 const messages = [
   "Complimentary shipping on orders above ₹4,999",
-  "Festive Edit — flat 15% off, use code VSTITCH15",
+  "Christmas — 20% off on orders above ₹5,000, use code CHRISTMAS",
+  "New Year — ₹500 off on orders above ₹5,000, use code NEWYEAR",
   "Book a private styling consultation with Anjali Nanda",
   "Handcrafted in India · Ships worldwide",
 ];
