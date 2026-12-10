@@ -10,7 +10,7 @@ import { VolumeOffIcon, VolumeOnIcon } from "./Icons";
 // turns sound back on automatically.
 const DEFAULT_SRC = "/static/collection/collection-hero.mp4";
 
-export default function CollectionHeroVideo({ src = DEFAULT_SRC, className = "", onError }) {
+export default function CollectionHeroVideo({ src = DEFAULT_SRC, poster, className = "", onError }) {
   const [muted, setMuted] = useState(false);
   const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const videoRef = useRef(null);
@@ -52,6 +52,7 @@ export default function CollectionHeroVideo({ src = DEFAULT_SRC, className = "",
       <video
         ref={videoRef}
         src={src}
+        poster={poster || undefined}
         autoPlay
         loop
         muted={muted}

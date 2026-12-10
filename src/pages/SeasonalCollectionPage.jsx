@@ -12,7 +12,7 @@ import { useReveal } from "../hooks/useReveal";
 import { useSeo } from "../hooks/useSeo";
 import { useCollection } from "../hooks/useCollection";
 import { FRONTEND_BASE_URL } from "../lib/apiConfig";
-import { resolveVideoForCategory } from "../utils/categoryVideo";
+import { resolveCategoryMedia } from "../utils/categoryVideo";
 
 // One page for every seasonal collection (Summer Luxe, Festive Luxe, ...),
 // served at /:collectionSlug - the same `/${slug}` links the navbar builds
@@ -53,7 +53,11 @@ export default function SeasonalCollectionPage() {
     "A hand-picked seasonal edit of elegant pieces from VStitch by Anjali Nanda.";
   // Matched by collection name/slug (see categoryVideo); no match falls back
   // to the collection's image, then a gradient.
-  const heroVideo = resolveVideoForCategory(`${collection?.collection_name ?? ""} ${SLUG}`);
+  const heroMedia = resolveCategoryMedia(`${collection?.collection_name ?? ""} ${SLUG}`);
+  const heroVideo = heroMedia.src;
+  // Clips flagged lightOverlay (rich, dark fabrics) get a softer dim: the
+  // text side stays readable while the garments keep their colour.
+  const light = heroMedia.lightOverlay && heroVideo && !videoFailed;
 
   const breadcrumbJsonLd = useMemo(() => {
     if (!collection) return undefined;
@@ -121,8 +125,9 @@ export default function SeasonalCollectionPage() {
               {heroVideo && !videoFailed ? (
                 <CollectionHeroVideo
                   src={heroVideo}
+                  poster={heroMedia.poster}
                   onError={() => setVideoFailed(true)}
-                  className="absolute inset-0 h-full w-full object-cover opacity-80"
+                  className={`absolute inset-0 h-full w-full object-cover ${light ? "opacity-95" : "opacity-80"}`}
                 />
               ) : heroImage && !imageFailed ? (
                 <img
@@ -134,8 +139,17 @@ export default function SeasonalCollectionPage() {
               ) : (
                 <div className="absolute inset-0 bg-gradient-to-br from-charcoal via-ink to-charcoal" />
               )}
-              <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/60 to-transparent" />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
+              {light ? (
+                <>
+                  <div className="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/25 via-45% to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-ink via-ink/50 to-transparent" />
+                </>
+              ) : (
+                <>
+                  <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/60 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
+                </>
+              )}
               <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-10 text-left sm:px-8">
                 <div className="max-w-xl">
                   <nav className="flex items-center gap-1.5 text-xs tracking-widest text-cream/70 uppercase">
