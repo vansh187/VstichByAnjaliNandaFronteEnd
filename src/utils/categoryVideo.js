@@ -33,6 +33,16 @@ const CATEGORY_MEDIA = [
     tagline: "Lightweight luxury for the warm months.",
   },
   {
+    // The Velvet Edit (winter). Deep jewel-tone velvets go muddy under the
+    // standard heavy overlay, so `lightOverlay` asks the hero to dim less.
+    keywords: ["velvet"],
+    src: "/static/velvet-edit/velvet-edit-hero.mp4",
+    mobileSrc: null,
+    poster: "/static/velvet-edit/velvet-edit-hero.jpg",
+    lightOverlay: true,
+    tagline: "Regal velvets for winter celebrations.",
+  },
+  {
     // Festive Luxe is an edit of embellished suit sets, so it borrows the suits clip.
     keywords: ["festive luxe", "festive-luxe"],
     src: "/static/suits/suits-hero.mp4",
@@ -101,6 +111,7 @@ export function resolveCategoryMedia(categoryName = "") {
     src: entry?.src ?? null,
     mobileSrc: entry?.mobileSrc ?? null,
     poster: entry?.poster ?? null,
+    lightOverlay: entry?.lightOverlay ?? false,
     tagline: entry?.tagline ?? null,
   };
 }
